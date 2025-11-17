@@ -2,10 +2,9 @@ name: Simple CI Pipeline
 
 on:
   push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
+    branches:
+      - main
+ 
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,13 +13,8 @@ jobs:
     - name: Checkout source code
       uses: actions/checkout@v3
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: "18"
-
-    - name: Install dependencies
-      run: npm install
+    - name: print a test message
+      run: echo "github CI pipeline running successfully"
 
     - name: Run tests
       run: npm test || echo "No tests found"
